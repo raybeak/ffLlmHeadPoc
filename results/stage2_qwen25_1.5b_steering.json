@@ -1,0 +1,82 @@
+{
+  "modelId": "Qwen/Qwen2.5-1.5B",
+  "dataset": "fancyzhx/ag_news",
+  "verbalizers": {
+    " World": 4337,
+    " Sports": 13180,
+    " Business": 8025,
+    " Tech": 17374
+  },
+  "adapterConfig": {
+    "rank": 16,
+    "d_model": 1536,
+    "vocabSize": 151936,
+    "trainableParams": 49408,
+    "steps": 200,
+    "batchSize": 16,
+    "seeds": [
+      42,
+      101,
+      202
+    ]
+  },
+  "metrics": {
+    "ZeroShot_Frozen": {
+      "acc": 0.69,
+      "margin": 0.5077885389328003,
+      "fullVocabKlDiv": 0.0,
+      "meanDeltaNorm": 0.0,
+      "elapsedSec": 1.2993
+    },
+    "S3_1probe": {
+      "acc": 0.69,
+      "accStd": 0.0,
+      "margin": 0.5081,
+      "marginStd": 0.0001,
+      "fullVocabKlDiv": 0.0,
+      "meanDeltaNorm": 0.0046,
+      "elapsedSec": 1.8848
+    },
+    "S3_4probe": {
+      "acc": 0.69,
+      "accStd": 0.0,
+      "margin": 0.5081,
+      "marginStd": 0.0002,
+      "fullVocabKlDiv": 0.0,
+      "meanDeltaNorm": 0.0027,
+      "elapsedSec": 0.6886
+    },
+    "BP_LoRA_Adam": {
+      "acc": 0.8283,
+      "accStd": 0.0413,
+      "margin": 2.2883,
+      "marginStd": 0.3888,
+      "fullVocabKlDiv": 0.7837,
+      "meanDeltaNorm": 4.313,
+      "elapsedSec": 1.2493
+    }
+  },
+  "liveGenerationCheck": [
+    {
+      "trueLabel": "Sports",
+      "frozenGen": " Sports\nTags (World,",
+      "s3SteeredGen": " Sports\nTags (World,"
+    },
+    {
+      "trueLabel": "Business",
+      "frozenGen": " Business\nDate: 2",
+      "s3SteeredGen": " Business\nDate: 2"
+    },
+    {
+      "trueLabel": "World",
+      "frozenGen": " World\nDate: 2",
+      "s3SteeredGen": " World\nDate: 2"
+    },
+    {
+      "trueLabel": "Tech",
+      "frozenGen": " World\nDate: 2",
+      "s3SteeredGen": " World\nDate: 2"
+    }
+  ],
+  "peakVramMb": 4107.74
+}

@@ -1,0 +1,96 @@
+{
+  "modelId": "Qwen/Qwen2.5-1.5B",
+  "dataset": "fancyzhx/ag_news",
+  "verbalizers": {
+    " World": 4337,
+    " Sports": 13180,
+    " Business": 8025,
+    " Tech": 17374
+  },
+  "config": {
+    "vocabSize": 151936,
+    "d_model": 1536,
+    "topK": 32,
+    "epochs": 3,
+    "trainSamples": 400,
+    "testSamples": 200,
+    "seeds": [
+      42,
+      101,
+      202
+    ]
+  },
+  "metrics": {
+    "ZeroShot_Frozen": {
+      "acc4Way": 0.69,
+      "accFullVocabTop1": 0.675,
+      "fullVocabKlDiv": 0.0,
+      "writeRate": 0.0,
+      "elapsedSec": 0.2678,
+      "rowsTouchedPerStep": 0
+    },
+    "FF_TopK_SymBa": {
+      "acc4Way": 0.8467,
+      "acc4WayStd": 0.0062,
+      "accFullVocabTop1": 0.8467,
+      "accFullVocabTop1Std": 0.0062,
+      "fullVocabKlDiv": 3.595,
+      "writeRate": 1.0,
+      "elapsedSec": 3.1466,
+      "rowsTouchedPerStep": 2
+    },
+    "FF_TopK_Rumsfeld": {
+      "acc4Way": 0.825,
+      "acc4WayStd": 0.0216,
+      "accFullVocabTop1": 0.825,
+      "accFullVocabTop1Std": 0.0216,
+      "fullVocabKlDiv": 2.6884,
+      "writeRate": 0.6608,
+      "elapsedSec": 1.8857,
+      "rowsTouchedPerStep": 2
+    },
+    "SGD_1Layer_FullVocab": {
+      "acc4Way": 0.7633,
+      "acc4WayStd": 0.0312,
+      "accFullVocabTop1": 0.7633,
+      "accFullVocabTop1Std": 0.0312,
+      "fullVocabKlDiv": 32.9808,
+      "writeRate": 1.0,
+      "elapsedSec": 3.7811,
+      "rowsTouchedPerStep": 151936
+    },
+    "Adam_1Layer_4Verbalizer": {
+      "acc4Way": 0.8183,
+      "acc4WayStd": 0.0366,
+      "accFullVocabTop1": 0.8083,
+      "accFullVocabTop1Std": 0.0448,
+      "fullVocabKlDiv": 25.1344,
+      "writeRate": 1.0,
+      "elapsedSec": 2.2437,
+      "rowsTouchedPerStep": 4
+    }
+  },
+  "liveGenerationCheck": [
+    {
+      "trueLabel": "Sports",
+      "frozenGen": " Sports\nTags (World,",
+      "ffTopkGen": " Sports\nTags (World,"
+    },
+    {
+      "trueLabel": "Business",
+      "frozenGen": " Business\nDate: 2",
+      "ffTopkGen": " Business\nDate: 2"
+    },
+    {
+      "trueLabel": "World",
+      "frozenGen": " World\nDate: 2",
+      "ffTopkGen": " World\nDate: 2"
+    },
+    {
+      "trueLabel": "Tech",
+      "frozenGen": " World\nDate: 2",
+      "ffTopkGen": " Tech Tech Tech Tech Tech Tech"
+    }
+  ],
+  "peakVramMb": 5207.3
+}

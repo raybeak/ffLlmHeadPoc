@@ -1,0 +1,293 @@
+{
+  "modelId": "Qwen/Qwen2.5-1.5B",
+  "eosId": 151643,
+  "eosToken": "<|endoftext|>",
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "metrics": {
+    "ZeroShot_Frozen": {
+      "accFullVocabTop1": 0.675,
+      "taskKlDiv": 0.0,
+      "neutralKlDiv": 0.0,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 0.0,
+      "elapsedSec": 0.0
+    },
+    "S3C_EOS_SymBa": {
+      "accFullVocabTop1": 0.8517,
+      "accFullVocabTop1Std": 0.0062,
+      "taskKlDiv": 3.7483,
+      "neutralKlDiv": 0.054,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 1.0,
+      "elapsedSec": 6.9143
+    },
+    "S3C_EOS_Rumsfeld": {
+      "accFullVocabTop1": 0.8667,
+      "accFullVocabTop1Std": 0.0155,
+      "taskKlDiv": 2.3841,
+      "neutralKlDiv": 0.0562,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 0.529,
+      "elapsedSec": 4.9902
+    },
+    "S3C_EOS_Light_Rumsfeld": {
+      "accFullVocabTop1": 0.8533,
+      "accFullVocabTop1Std": 0.0024,
+      "taskKlDiv": 2.4458,
+      "neutralKlDiv": 0.0346,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 0.528,
+      "elapsedSec": 5.0687
+    }
+  },
+  "liveGenerationCheck": {
+    "ZeroShot_Frozen": {
+      "degenerateRepeatCount": 0,
+      "stoppedWithEosCount": 0,
+      "samples": [
+        {
+          "gen": " Sports\nTags (World, Sports,",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business\nDate: 200",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "Business"
+        },
+        {
+          "gen": " World\nDate: 200",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business\nDate: 200",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "Business"
+        },
+        {
+          "gen": " World\nDate: 201",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "World"
+        },
+        {
+          "gen": " World\nDate: 201",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "Tech"
+        },
+        {
+          "gen": " World\nDate: 201",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "World"
+        },
+        {
+          "gen": " World\nDate: 201",
+          "numNewTokens": 8,
+          "stoppedWithEos": false,
+          "true": "Tech"
+        }
+      ]
+    },
+    "S3C_EOS_SymBa": {
+      "degenerateRepeatCount": 0,
+      "stoppedWithEosCount": 8,
+      "samples": [
+        {
+          "gen": " Sports",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Business"
+        },
+        {
+          "gen": " Sports",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Business"
+        },
+        {
+          "gen": " World",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "World"
+        },
+        {
+          "gen": " Tech",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Tech"
+        },
+        {
+          "gen": " World",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "World"
+        },
+        {
+          "gen": " Tech",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Tech"
+        }
+      ]
+    },
+    "S3C_EOS_Rumsfeld": {
+      "degenerateRepeatCount": 0,
+      "stoppedWithEosCount": 8,
+      "samples": [
+        {
+          "gen": " Sports",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Business"
+        },
+        {
+          "gen": " Sports",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Business"
+        },
+        {
+          "gen": " World",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "World"
+        },
+        {
+          "gen": " Tech",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Tech"
+        },
+        {
+          "gen": " World",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "World"
+        },
+        {
+          "gen": " Tech",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Tech"
+        }
+      ]
+    },
+    "S3C_EOS_Light_Rumsfeld": {
+      "degenerateRepeatCount": 0,
+      "stoppedWithEosCount": 8,
+      "samples": [
+        {
+          "gen": " Sports",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Business"
+        },
+        {
+          "gen": " Sports",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Sports"
+        },
+        {
+          "gen": " Business",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Business"
+        },
+        {
+          "gen": " World",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "World"
+        },
+        {
+          "gen": " Tech",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Tech"
+        },
+        {
+          "gen": " World",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "World"
+        },
+        {
+          "gen": " Tech",
+          "numNewTokens": 2,
+          "stoppedWithEos": true,
+          "true": "Tech"
+        }
+      ]
+    }
+  },
+  "neutralPrompts": [
+    "The capital of France is",
+    "Water boils at a temperature of",
+    "In Python, a list is defined using"
+  ],
+  "neutralGenerationCheck": {
+    "ZeroShot_Frozen": [
+      " Paris. The capital of France is also the capital",
+      " 212 \u00b0F or 10",
+      " square brackets, and a tuple is defined using parentheses"
+    ],
+    "S3C_EOS_SymBa": [
+      " Paris",
+      " 212 \u00b0F",
+      " square brackets"
+    ],
+    "S3C_EOS_Rumsfeld": [
+      " Paris",
+      " 212 \u00b0F or 10",
+      " square brackets. Which of the following statements is incorrect"
+    ],
+    "S3C_EOS_Light_Rumsfeld": [
+      " Paris",
+      " 212 \u00b0F or 10",
+      " square brackets. Which of the following statements is incorrect"
+    ]
+  },
+  "peakVramMb": 5210.93
+}

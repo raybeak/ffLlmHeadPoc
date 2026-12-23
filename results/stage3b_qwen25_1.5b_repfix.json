@@ -1,0 +1,260 @@
+{
+  "modelId": "Qwen/Qwen2.5-1.5B",
+  "newlineId": 198,
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "metrics": {
+    "ZeroShot_Frozen": {
+      "accFullVocabTop1": 0.675,
+      "taskKlDiv": 0.0,
+      "neutralKlDiv": 0.0,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 0.0,
+      "elapsedSec": 0.0
+    },
+    "S3_Baseline_SymBa": {
+      "accFullVocabTop1": 0.8467,
+      "accFullVocabTop1Std": 0.0062,
+      "taskKlDiv": 3.595,
+      "neutralKlDiv": 0.0001,
+      "maxVerbNormRatio": 1.099,
+      "writeRate": 1.0,
+      "elapsedSec": 1.9657
+    },
+    "S3B_A_RowNorm_SymBa": {
+      "accFullVocabTop1": 0.8533,
+      "accFullVocabTop1Std": 0.0047,
+      "taskKlDiv": 3.8324,
+      "neutralKlDiv": 0.0072,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 1.0,
+      "elapsedSec": 3.5231
+    },
+    "S3B_C_RowNorm_Stop_SymBa": {
+      "accFullVocabTop1": 0.85,
+      "accFullVocabTop1Std": 0.0108,
+      "taskKlDiv": 3.7415,
+      "neutralKlDiv": 0.6383,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 1.0,
+      "elapsedSec": 6.9901
+    },
+    "S3B_C_RowNorm_Stop_Rumsfeld": {
+      "accFullVocabTop1": 0.8633,
+      "accFullVocabTop1Std": 0.0062,
+      "taskKlDiv": 2.4386,
+      "neutralKlDiv": 0.4904,
+      "maxVerbNormRatio": 1.0,
+      "writeRate": 0.5048,
+      "elapsedSec": 5.1369
+    }
+  },
+  "liveGenerationCheck": {
+    "ZeroShot_Frozen": {
+      "degenerateRepeatCount": 0,
+      "samples": [
+        {
+          "true": "Sports",
+          "gen": " Sports\nTags (World, Sports,"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate: 200"
+        },
+        {
+          "true": "Sports",
+          "gen": " World\nDate: 200"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate: 200"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " World\nDate: 201"
+        }
+      ]
+    },
+    "S3_Baseline_SymBa": {
+      "degenerateRepeatCount": 6,
+      "samples": [
+        {
+          "true": "Sports",
+          "gen": " Sports Sports Sports Sports Sports Sports Sports Sports"
+        },
+        {
+          "true": "Business",
+          "gen": " Business Business Business Business Business Business Business Business"
+        },
+        {
+          "true": "Sports",
+          "gen": " Sports\nTags: Sports Sports Sports Sports"
+        },
+        {
+          "true": "Business",
+          "gen": " Business Business Business Business Business Business Business Business"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech Tech Tech Tech Tech Tech Tech Tech"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech Tech Tech Tech Tech Tech Tech Tech"
+        }
+      ]
+    },
+    "S3B_A_RowNorm_SymBa": {
+      "degenerateRepeatCount": 5,
+      "samples": [
+        {
+          "true": "Sports",
+          "gen": " Sports Sports Sports Sports Sports Sports Sports Sports"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate: 200"
+        },
+        {
+          "true": "Sports",
+          "gen": " Sports Sports Sports Sports Sports Sports Sports Sports"
+        },
+        {
+          "true": "Business",
+          "gen": " Business Business Business Business Business Business Business Business"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech Tech Tech Tech Tech Tech Tech Tech"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech Tech Tech Tech Tech Tech Tech Tech"
+        }
+      ]
+    },
+    "S3B_C_RowNorm_Stop_SymBa": {
+      "degenerateRepeatCount": 6,
+      "samples": [
+        {
+          "true": "Sports",
+          "gen": " Sports\nTags\n\n\n\n\n"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "Sports",
+          "gen": " Sports\nTags\n\n\n\n\n"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate: 2\n\n"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech\nSummary\nA Russian spacecraft has"
+        }
+      ]
+    },
+    "S3B_C_RowNorm_Stop_Rumsfeld": {
+      "degenerateRepeatCount": 5,
+      "samples": [
+        {
+          "true": "Sports",
+          "gen": " Sports\nTags\n\n\n\n\n"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "Sports",
+          "gen": " Sports\nTags\n\n\n\n\n"
+        },
+        {
+          "true": "Business",
+          "gen": " Business\nDate: 200"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech\nDate\n\n\n\n\n"
+        },
+        {
+          "true": "World",
+          "gen": " World\nDate: 201"
+        },
+        {
+          "true": "Tech",
+          "gen": " Tech\nSummary\nA Russian spacecraft has"
+        }
+      ]
+    }
+  },
+  "neutralGenerationCheck": [
+    {
+      "prompt": "The capital of France is",
+      "frozen": " Paris. The capital of France is also the capital",
+      "s3b_C_rums": "\nA. Paris\nB. London\nC"
+    },
+    {
+      "prompt": "Water boils at a temperature of",
+      "frozen": " 212 \u00b0F or 10",
+      "s3b_C_rums": " 212 \u00b0F or 10"
+    },
+    {
+      "prompt": "In Python, a list is defined using",
+      "frozen": " square brackets, and a tuple is defined using parentheses",
+      "s3b_C_rums": " square brackets\nA\nB\nC\nD"
+    }
+  ],
+  "peakVramMb": 5210.93
+}

@@ -1,0 +1,231 @@
+{
+  "meta": {
+    "modelId": "Qwen/Qwen2.5-1.5B",
+    "dataset": "ag_news",
+    "d_model": 1536,
+    "trainSamples": 1000,
+    "testSamples": 400,
+    "maxLength": 128,
+    "maxChannelAbsMean": 82.2405,
+    "medianChannelAbsMean": 1.3138,
+    "outlierRatio": 62.6,
+    "top3OutlierChannels": [
+      {
+        "channel": 503,
+        "absMean": 82.2405
+      },
+      {
+        "channel": 909,
+        "absMean": 62.1336
+      },
+      {
+        "channel": 553,
+        "absMean": 44.9479
+      }
+    ],
+    "extractSec": 45.95,
+    "peakVramMb": 3473.07
+  },
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "headConfig": {
+    "width": 64,
+    "numLayers": 2,
+    "numClasses": 4,
+    "rawCropDim": 16
+  },
+  "benchmarks": {
+    "raw": {
+      "stream_64": {
+        "FF_S1": {
+          "phase1Acc": 0.3558,
+          "phase1AccStd": 0.0519,
+          "postNoiseAcc": 0.2875,
+          "postNoiseAccStd": 0.0248,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.2508,
+          "uuSwapAccStd": 0.0031,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 2870.6
+        },
+        "FF_Rumsfeld_adam": {
+          "phase1Acc": 0.3233,
+          "phase1AccStd": 0.0686,
+          "postNoiseAcc": 0.3558,
+          "postNoiseAccStd": 0.0739,
+          "phase2WriteRate": 0.974,
+          "uuSwapAcc": 0.3125,
+          "uuSwapAccStd": 0.0515,
+          "totalWriteRate": 0.9844,
+          "elapsedMs": 357.68
+        },
+        "FF_Rumsfeld_deepReadout": {
+          "phase1Acc": 0.2567,
+          "phase1AccStd": 0.0072,
+          "postNoiseAcc": 0.3075,
+          "postNoiseAccStd": 0.0216,
+          "phase2WriteRate": 0.9792,
+          "uuSwapAcc": 0.3317,
+          "uuSwapAccStd": 0.0878,
+          "totalWriteRate": 0.9931,
+          "elapsedMs": 329.29
+        },
+        "BP_Adam": {
+          "phase1Acc": 0.2633,
+          "phase1AccStd": 0.0112,
+          "postNoiseAcc": 0.2383,
+          "postNoiseAccStd": 0.0183,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.3033,
+          "uuSwapAccStd": 0.0772,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 901.52
+        }
+      },
+      "stream_256": {
+        "FF_S1": {
+          "phase1Acc": 0.3608,
+          "phase1AccStd": 0.0575,
+          "postNoiseAcc": 0.5092,
+          "postNoiseAccStd": 0.0668,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.4042,
+          "uuSwapAccStd": 0.057,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 804.32
+        },
+        "FF_Rumsfeld_adam": {
+          "phase1Acc": 0.6258,
+          "phase1AccStd": 0.0656,
+          "postNoiseAcc": 0.5767,
+          "postNoiseAccStd": 0.0878,
+          "phase2WriteRate": 0.9766,
+          "uuSwapAcc": 0.465,
+          "uuSwapAccStd": 0.0159,
+          "totalWriteRate": 0.9657,
+          "elapsedMs": 1345.27
+        },
+        "FF_Rumsfeld_deepReadout": {
+          "phase1Acc": 0.6042,
+          "phase1AccStd": 0.1149,
+          "postNoiseAcc": 0.4917,
+          "postNoiseAccStd": 0.0802,
+          "phase2WriteRate": 0.9805,
+          "uuSwapAcc": 0.3642,
+          "uuSwapAccStd": 0.0185,
+          "totalWriteRate": 0.9792,
+          "elapsedMs": 1314.79
+        },
+        "BP_Adam": {
+          "phase1Acc": 0.2625,
+          "phase1AccStd": 0.0289,
+          "postNoiseAcc": 0.2733,
+          "postNoiseAccStd": 0.0194,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.3,
+          "uuSwapAccStd": 0.0638,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 1220.98
+        }
+      }
+    },
+    "channel_zscore": {
+      "stream_64": {
+        "FF_S1": {
+          "phase1Acc": 0.5092,
+          "phase1AccStd": 0.0024,
+          "postNoiseAcc": 0.5567,
+          "postNoiseAccStd": 0.0136,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.3333,
+          "uuSwapAccStd": 0.0409,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 205.18
+        },
+        "FF_Rumsfeld_adam": {
+          "phase1Acc": 0.5942,
+          "phase1AccStd": 0.0332,
+          "postNoiseAcc": 0.5242,
+          "postNoiseAccStd": 0.0525,
+          "phase2WriteRate": 0.9375,
+          "uuSwapAcc": 0.3517,
+          "uuSwapAccStd": 0.0245,
+          "totalWriteRate": 0.9774,
+          "elapsedMs": 346.21
+        },
+        "FF_Rumsfeld_deepReadout": {
+          "phase1Acc": 0.6208,
+          "phase1AccStd": 0.0502,
+          "postNoiseAcc": 0.5167,
+          "postNoiseAccStd": 0.0118,
+          "phase2WriteRate": 0.9375,
+          "uuSwapAcc": 0.3867,
+          "uuSwapAccStd": 0.0244,
+          "totalWriteRate": 0.9792,
+          "elapsedMs": 333.59
+        },
+        "BP_Adam": {
+          "phase1Acc": 0.5717,
+          "phase1AccStd": 0.0649,
+          "postNoiseAcc": 0.555,
+          "postNoiseAccStd": 0.0852,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.5308,
+          "uuSwapAccStd": 0.0339,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 307.61
+        }
+      },
+      "stream_256": {
+        "FF_S1": {
+          "phase1Acc": 0.6942,
+          "phase1AccStd": 0.0572,
+          "postNoiseAcc": 0.7392,
+          "postNoiseAccStd": 0.0225,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.5317,
+          "uuSwapAccStd": 0.1129,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 789.62
+        },
+        "FF_Rumsfeld_adam": {
+          "phase1Acc": 0.675,
+          "phase1AccStd": 0.0477,
+          "postNoiseAcc": 0.6467,
+          "postNoiseAccStd": 0.0446,
+          "phase2WriteRate": 0.9844,
+          "uuSwapAcc": 0.6825,
+          "uuSwapAccStd": 0.0201,
+          "totalWriteRate": 0.9371,
+          "elapsedMs": 1344.84
+        },
+        "FF_Rumsfeld_deepReadout": {
+          "phase1Acc": 0.7158,
+          "phase1AccStd": 0.0238,
+          "postNoiseAcc": 0.61,
+          "postNoiseAccStd": 0.0388,
+          "phase2WriteRate": 0.9766,
+          "uuSwapAcc": 0.6617,
+          "uuSwapAccStd": 0.0327,
+          "totalWriteRate": 0.9323,
+          "elapsedMs": 1366.92
+        },
+        "BP_Adam": {
+          "phase1Acc": 0.705,
+          "phase1AccStd": 0.0358,
+          "postNoiseAcc": 0.5792,
+          "postNoiseAccStd": 0.0627,
+          "phase2WriteRate": 1.0,
+          "uuSwapAcc": 0.6667,
+          "uuSwapAccStd": 0.0245,
+          "totalWriteRate": 1.0,
+          "elapsedMs": 1185.91
+        }
+      }
+    }
+  },
+  "benchElapsedSec": 54.89
+}

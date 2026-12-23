@@ -1,0 +1,55 @@
+{
+  "modelId": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
+  "mode": "1-pass online streaming (no epoch repeat, constant lr)",
+  "phaseLen": 128,
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "metrics": {
+    "ZeroShot_Frozen": {
+      "phase1Acc": 0.4,
+      "postNoiseAcc": 0.4,
+      "uuSwapAcc": 0.0,
+      "totalWriteRate": 0.0,
+      "phase3NeutralKl": 0.0
+    },
+    "S3C_OnTheGo_SymBa": {
+      "phase1Acc": 0.5983,
+      "phase1WriteRate": 1.0,
+      "phase1NeutralKl": 0.0058,
+      "postNoiseAcc": 0.5317,
+      "phase2WriteRate": 1.0,
+      "phase2NeutralKl": 0.0081,
+      "uuSwapAcc": 0.3833,
+      "phase3NeutralKl": 0.0087,
+      "totalWriteRate": 1.0,
+      "avgUpdateMs": 6.1386
+    },
+    "S3C_OnTheGo_Rumsfeld": {
+      "phase1Acc": 0.5767,
+      "phase1WriteRate": 0.9219,
+      "phase1NeutralKl": 0.0028,
+      "postNoiseAcc": 0.57,
+      "phase2WriteRate": 0.9323,
+      "phase2NeutralKl": 0.0053,
+      "uuSwapAcc": 0.4117,
+      "phase3NeutralKl": 0.0061,
+      "totalWriteRate": 0.9453,
+      "avgUpdateMs": 5.6081
+    },
+    "Adam_1Layer_4Verbalizer": {
+      "phase1Acc": 0.665,
+      "phase1WriteRate": 1.0,
+      "phase1NeutralKl": 0.278,
+      "postNoiseAcc": 0.5383,
+      "phase2WriteRate": 1.0,
+      "phase2NeutralKl": 1.4767,
+      "uuSwapAcc": 0.7383,
+      "phase3NeutralKl": 2.4364,
+      "totalWriteRate": 1.0,
+      "avgUpdateMs": 1.4146
+    }
+  }
+}

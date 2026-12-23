@@ -1,0 +1,17 @@
+[project]
+name = "ff-llm-head-poc"
+version = "0.1.0"
+description = "GPU benchmark platform for Backpropagation-free Forward-Forward Head and Top-K LM Head on-the-go learning"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=5.0",
+    "accelerate",
+    "datasets",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]

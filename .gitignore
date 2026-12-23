@@ -1,0 +1,27 @@
+# Hidden-state & model caches
+cache/
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local configs
+.env*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
