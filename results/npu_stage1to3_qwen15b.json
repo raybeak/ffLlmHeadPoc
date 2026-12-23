@@ -1,0 +1,304 @@
+{
+  "status": "ok",
+  "pipeline": "Zero-GPU Stage 1~3-C: Intel AI Boost NPU (OpenVINO NPUW F16IC=NO) + CPU",
+  "modelId": "Qwen/Qwen2.5-1.5B",
+  "seqLen": 64,
+  "hiddenDim": 1536,
+  "vocabSize": 151936,
+  "openVinoVersion": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "availableDevices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+  ],
+  "execDevices": "NPU",
+  "ranOnNpu": true,
+  "npuPropsBefore": {
+    "FULL_DEVICE_NAME": "Intel(R) AI Boost",
+    "DEVICE_ARCHITECTURE": "3720",
+    "NPU_MAX_TILES": 2,
+    "NPU_DEVICE_TOTAL_MEM_SIZE": 17179869184,
+    "NPU_DEVICE_ALLOC_MEM_SIZE": 0,
+    "NPU_DRIVER_VERSION": "1004512",
+    "NPU_COMPILER_TYPE": "CompilerType.PREFER_PLUGIN",
+    "NPU_COMPILER_VERSION": "458778"
+  },
+  "npuPropsAfterCompile": {
+    "FULL_DEVICE_NAME": "Intel(R) AI Boost",
+    "DEVICE_ARCHITECTURE": "3720",
+    "NPU_MAX_TILES": 2,
+    "NPU_DEVICE_TOTAL_MEM_SIZE": 17179869184,
+    "NPU_DEVICE_ALLOC_MEM_SIZE": 3162533888,
+    "NPU_DRIVER_VERSION": "1004512",
+    "NPU_COMPILER_TYPE": "CompilerType.PREFER_PLUGIN",
+    "NPU_COMPILER_VERSION": "458778"
+  },
+  "npuPropsAfterInfer": {
+    "FULL_DEVICE_NAME": "Intel(R) AI Boost",
+    "DEVICE_ARCHITECTURE": "3720",
+    "NPU_MAX_TILES": 2,
+    "NPU_DEVICE_TOTAL_MEM_SIZE": 17179869184,
+    "NPU_DEVICE_ALLOC_MEM_SIZE": 3179409408,
+    "NPU_DRIVER_VERSION": "1004512",
+    "NPU_COMPILER_TYPE": "CompilerType.PREFER_PLUGIN",
+    "NPU_COMPILER_VERSION": "458778"
+  },
+  "dgpuAllocBytesBefore": 0,
+  "dgpuAllocBytesAfter": 0,
+  "torchCudaAvailable": true,
+  "timings": {
+    "lmHeadExtractSec": 5.6,
+    "npuCompileSec": 6.11,
+    "stage1NpuExtractSec": 62.28,
+    "promptNpuExtractSec": 103.37,
+    "totalWallSec": 384.46
+  },
+  "stage1": {
+    "trainSamples": 400,
+    "testSamples": 200,
+    "phaseLen": 128,
+    "outlierRatio": 118.02,
+    "raw": {
+      "FF_Rumsfeld_deepReadout": {
+        "phase1Acc": 0.285,
+        "postNoiseAcc": 0.3733,
+        "uuSwapAcc": 0.2583,
+        "totalWriteRate": 0.9844,
+        "updateMs": 0.2229
+      },
+      "FF_Rumsfeld_adam": {
+        "phase1Acc": 0.3933,
+        "postNoiseAcc": 0.3883,
+        "uuSwapAcc": 0.2817,
+        "totalWriteRate": 0.9818,
+        "updateMs": 0.2352
+      },
+      "BP_Adam": {
+        "phase1Acc": 0.3267,
+        "postNoiseAcc": 0.31,
+        "uuSwapAcc": 0.265,
+        "totalWriteRate": 1.0,
+        "updateMs": 0.2543
+      }
+    },
+    "channelZscore": {
+      "FF_Rumsfeld_deepReadout": {
+        "phase1Acc": 0.525,
+        "postNoiseAcc": 0.4467,
+        "uuSwapAcc": 0.4317,
+        "totalWriteRate": 0.9792,
+        "updateMs": 0.2479
+      },
+      "FF_Rumsfeld_adam": {
+        "phase1Acc": 0.5333,
+        "postNoiseAcc": 0.465,
+        "uuSwapAcc": 0.485,
+        "totalWriteRate": 0.9818,
+        "updateMs": 0.2274
+      },
+      "BP_Adam": {
+        "phase1Acc": 0.475,
+        "postNoiseAcc": 0.4433,
+        "uuSwapAcc": 0.4433,
+        "totalWriteRate": 1.0,
+        "updateMs": 0.1785
+      }
+    }
+  },
+  "stage2": {
+    "trainSamples": 400,
+    "testSamples": 200,
+    "rank": 16,
+    "paramCount": 49408,
+    "steps": 200,
+    "maxPromptTokens": 49,
+    "results": {
+      "ZeroShot_Frozen": {
+        "acc": 0.65,
+        "margin": 0.4008,
+        "fullVocabKlDiv": 0.0,
+        "meanDeltaNorm": 0.0,
+        "elapsedSec": 0.0
+      },
+      "S3_1probe": {
+        "acc": 0.65,
+        "accStd": 0.0,
+        "margin": 0.4011,
+        "marginStd": 0.0002,
+        "fullVocabKlDiv": 0.0,
+        "meanDeltaNorm": 0.0046,
+        "elapsedSec": 0.1314
+      },
+      "S3_4probe": {
+        "acc": 0.65,
+        "accStd": 0.0,
+        "margin": 0.4012,
+        "marginStd": 0.0002,
+        "fullVocabKlDiv": 0.0,
+        "meanDeltaNorm": 0.0029,
+        "elapsedSec": 0.3812
+      },
+      "BP_LoRA_Adam": {
+        "acc": 0.8617,
+        "accStd": 0.0155,
+        "margin": 2.2547,
+        "marginStd": 0.304,
+        "fullVocabKlDiv": 0.6815,
+        "meanDeltaNorm": 4.068,
+        "elapsedSec": 0.9567
+      }
+    }
+  },
+  "stage3c": {
+    "trainSamples": 400,
+    "testSamples": 200,
+    "neutralPromptsCount": 16,
+    "topK": 32,
+    "epochs": 3,
+    "lrStart": 0.08,
+    "lrEnd": 0.02,
+    "results": {
+      "ZeroShot_Frozen": {
+        "accFullVocabTop1": 0.645,
+        "taskKlDiv": 0.0,
+        "neutralKlDiv": 0.0,
+        "maxVerbNormRatio": 1.0,
+        "writeRate": 0.0,
+        "elapsedSec": 0.0
+      },
+      "S3C_EOS_SymBa": {
+        "accFullVocabTop1": 0.865,
+        "accFullVocabTop1Std": 0.0122,
+        "taskKlDiv": 3.1839,
+        "neutralKlDiv": 0.2131,
+        "maxVerbNormRatio": 1.0,
+        "writeRate": 1.0,
+        "elapsedSec": 31.9846
+      },
+      "S3C_EOS_Rumsfeld": {
+        "accFullVocabTop1": 0.8417,
+        "accFullVocabTop1Std": 0.0155,
+        "taskKlDiv": 2.4311,
+        "neutralKlDiv": 0.0657,
+        "maxVerbNormRatio": 1.0,
+        "writeRate": 0.6533,
+        "elapsedSec": 26.5925
+      }
+    },
+    "liveGen": {
+      "repeatCount": 0,
+      "eosCount": 8,
+      "totalTaskPrompts": 8,
+      "neutralIdenticalCount": 1,
+      "totalNeutralPrompts": 3,
+      "taskSamples": [
+        {
+          "trueLabel": "Sports",
+          "frozenGen": " Sports\nBy: John P",
+          "frozenEos": false,
+          "frozenMs": 694.5,
+          "rumsfeldGen": " Sports",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 229.86
+        },
+        {
+          "trueLabel": "Tech",
+          "frozenGen": " World\nDate: 2",
+          "frozenEos": false,
+          "frozenMs": 649.68,
+          "rumsfeldGen": " Tech",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 233.44
+        },
+        {
+          "trueLabel": "World",
+          "frozenGen": " World\nTags (World,",
+          "frozenEos": false,
+          "frozenMs": 655.63,
+          "rumsfeldGen": " World",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 223.0
+        },
+        {
+          "trueLabel": "Business",
+          "frozenGen": " World\nTags (World,",
+          "frozenEos": false,
+          "frozenMs": 647.99,
+          "rumsfeldGen": " Tech",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 220.33
+        },
+        {
+          "trueLabel": "Business",
+          "frozenGen": " Business\nSubcategory (Business",
+          "frozenEos": false,
+          "frozenMs": 629.45,
+          "rumsfeldGen": " Business",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 219.61
+        },
+        {
+          "trueLabel": "Tech",
+          "frozenGen": " Tech\nDate: 2",
+          "frozenEos": false,
+          "frozenMs": 628.97,
+          "rumsfeldGen": " Tech",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 219.46
+        },
+        {
+          "trueLabel": "Sports",
+          "frozenGen": " Sports\nTags: Angels,",
+          "frozenEos": false,
+          "frozenMs": 630.06,
+          "rumsfeldGen": " Sports",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 220.44
+        },
+        {
+          "trueLabel": "World",
+          "frozenGen": " World\nDate: 2",
+          "frozenEos": false,
+          "frozenMs": 629.44,
+          "rumsfeldGen": " World",
+          "rumsfeldEos": true,
+          "rumsfeldTokens": 2,
+          "rumsfeldMs": 221.36
+        }
+      ],
+      "neutralSamples": [
+        {
+          "prompt": "The capital of France is",
+          "frozenGen": " Paris. The capital of the",
+          "rumsfeldGen": " Paris",
+          "identical": false
+        },
+        {
+          "prompt": "Water boils at 100 degrees",
+          "frozenGen": " Celsius and ice melts at ",
+          "rumsfeldGen": " Celsius and ice melts at ",
+          "identical": true
+        },
+        {
+          "prompt": "In 1969, Apollo 11 landed on the",
+          "frozenGen": " moon. In 19",
+          "rumsfeldGen": " moon",
+          "identical": false
+        }
+      ]
+    },
+    "exitGates": {
+      "gate1_accGe085": false,
+      "gate2_noRepeatAndEos": true,
+      "gate3_neutralPreserved": false
+    }
+  }
+}

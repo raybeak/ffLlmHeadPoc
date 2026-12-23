@@ -1,0 +1,51 @@
+{
+  "pipeline": "Zero-GPU: Intel AI Boost NPU (OpenVINO) + Pure-NumPy CPU FfHeadRumsfeld",
+  "rtx5080UsedByPython": false,
+  "torchCudaAvailable": true,
+  "openVinoVersion": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "availableDevices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+  ],
+  "npuName": "Intel(R) AI Boost",
+  "modelId": "sentence-transformers/all-MiniLM-L6-v2",
+  "seqLen": 64,
+  "embeddingDim": 384,
+  "npuVsCpuCosSim": 0.999998,
+  "timings": {
+    "ovConvertSec": 1.66,
+    "npuCompileSec": 2.93,
+    "cpuCompileSec": 0.17,
+    "npuEmbedMs": 4.724,
+    "cpuEmbedMs": 2.809,
+    "totalNpuExtract600Sec": 2.09,
+    "ffUpdateMs": 0.2768,
+    "bpUpdateMs": 0.2005,
+    "endToEndNpuFfMs": 5.001
+  },
+  "metrics": {
+    "FF_Rumsfeld_deepReadout": {
+      "phase1Acc": 0.5667,
+      "postNoiseAcc": 0.4983,
+      "uuSwapAcc": 0.4667,
+      "totalWriteRate": 0.9653,
+      "updateMs": 0.2768
+    },
+    "FF_Rumsfeld_adam": {
+      "phase1Acc": 0.565,
+      "postNoiseAcc": 0.505,
+      "uuSwapAcc": 0.5567,
+      "totalWriteRate": 0.9366,
+      "updateMs": 0.2508
+    },
+    "BP_Adam_CPU": {
+      "phase1Acc": 0.5917,
+      "postNoiseAcc": 0.5583,
+      "uuSwapAcc": 0.635,
+      "totalWriteRate": 1.0,
+      "updateMs": 0.2005
+    }
+  }
+}

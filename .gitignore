@@ -1,5 +1,6 @@
 # Hidden-state & model caches
 cache/
+ovCache/
 *.pt
 *.pth
 *.safetensors

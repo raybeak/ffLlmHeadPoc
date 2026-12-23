@@ -1,0 +1,121 @@
+{
+  "status": "ok",
+  "pipeline": "Zero-GPU: Intel AI Boost NPU (OpenVINO NPUW) + Pure-NumPy CPU FfHeadRumsfeld",
+  "modelId": "Qwen/Qwen2.5-1.5B",
+  "seqLen": 64,
+  "hiddenDim": 1536,
+  "irSizeMb": 3087.43,
+  "trainSamples": 400,
+  "testSamples": 200,
+  "phaseLen": 128,
+  "openVinoVersion": "2026.5.1-23908-ab249a03430-releases/2026/5.1",
+  "availableDevices": [
+    "CPU",
+    "GPU.0",
+    "GPU.1",
+    "NPU"
+  ],
+  "execDevices": "NPU",
+  "ranOnNpu": true,
+  "npuPropsBefore": {
+    "FULL_DEVICE_NAME": "Intel(R) AI Boost",
+    "DEVICE_ARCHITECTURE": "3720",
+    "NPU_MAX_TILES": 2,
+    "NPU_DEVICE_TOTAL_MEM_SIZE": 17179869184,
+    "NPU_DEVICE_ALLOC_MEM_SIZE": 0,
+    "NPU_DRIVER_VERSION": "1004512",
+    "NPU_COMPILER_TYPE": "CompilerType.PREFER_PLUGIN",
+    "NPU_COMPILER_VERSION": "458778"
+  },
+  "npuPropsAfterCompile": {
+    "FULL_DEVICE_NAME": "Intel(R) AI Boost",
+    "DEVICE_ARCHITECTURE": "3720",
+    "NPU_MAX_TILES": 2,
+    "NPU_DEVICE_TOTAL_MEM_SIZE": 17179869184,
+    "NPU_DEVICE_ALLOC_MEM_SIZE": 3162533888,
+    "NPU_DRIVER_VERSION": "1004512",
+    "NPU_COMPILER_TYPE": "CompilerType.PREFER_PLUGIN",
+    "NPU_COMPILER_VERSION": "458778"
+  },
+  "npuPropsAfterInfer": {
+    "FULL_DEVICE_NAME": "Intel(R) AI Boost",
+    "DEVICE_ARCHITECTURE": "3720",
+    "NPU_MAX_TILES": 2,
+    "NPU_DEVICE_TOTAL_MEM_SIZE": 17179869184,
+    "NPU_DEVICE_ALLOC_MEM_SIZE": 3179409408,
+    "NPU_DRIVER_VERSION": "1004512",
+    "NPU_COMPILER_TYPE": "CompilerType.PREFER_PLUGIN",
+    "NPU_COMPILER_VERSION": "458778"
+  },
+  "dgpuAllocBytesBefore": 0,
+  "dgpuAllocBytesAfter": 0,
+  "torchCudaAvailable": true,
+  "npuVsCpuCosSim": 0.994821,
+  "npuVsCpuMaxAbsDiff": 20.172432,
+  "outlierRatio": 118.02,
+  "timedOutlierRatio": 100.88,
+  "timings": {
+    "ovConvertSec": 0.0,
+    "npuCompileSec": 43.06,
+    "cpuCompileSec": 4.91,
+    "npuPrefillMs": 87.688,
+    "cpuPrefillMs": 289.672,
+    "totalNpuExtractSec": 59.86,
+    "ffUpdateMs": 0.1717,
+    "bpUpdateMs": 0.1327,
+    "e2eMs": 87.859
+  },
+  "stage1Raw": {
+    "FF_Rumsfeld_deepReadout": {
+      "phase1Acc": 0.285,
+      "postNoiseAcc": 0.3733,
+      "uuSwapAcc": 0.2583,
+      "totalWriteRate": 0.9844,
+      "updateMs": 0.1848
+    },
+    "FF_Rumsfeld_adam": {
+      "phase1Acc": 0.3933,
+      "postNoiseAcc": 0.3883,
+      "uuSwapAcc": 0.2817,
+      "totalWriteRate": 0.9818,
+      "updateMs": 0.1655
+    },
+    "BP_Adam": {
+      "phase1Acc": 0.3267,
+      "postNoiseAcc": 0.31,
+      "uuSwapAcc": 0.265,
+      "totalWriteRate": 1.0,
+      "updateMs": 0.1371
+    }
+  },
+  "stage1ChannelZscore": {
+    "FF_Rumsfeld_deepReadout": {
+      "phase1Acc": 0.525,
+      "postNoiseAcc": 0.4467,
+      "uuSwapAcc": 0.4317,
+      "totalWriteRate": 0.9792,
+      "updateMs": 0.1717
+    },
+    "FF_Rumsfeld_adam": {
+      "phase1Acc": 0.5333,
+      "postNoiseAcc": 0.465,
+      "uuSwapAcc": 0.485,
+      "totalWriteRate": 0.9818,
+      "updateMs": 0.1576
+    },
+    "BP_Adam": {
+      "phase1Acc": 0.475,
+      "postNoiseAcc": 0.4433,
+      "uuSwapAcc": 0.4433,
+      "totalWriteRate": 1.0,
+      "updateMs": 0.1327
+    }
+  },
+  "attempts": [
+    {
+      "modelId": "Qwen/Qwen2.5-1.5B",
+      "status": "ok",
+      "elapsedSec": 134.69
+    }
+  ]
+}

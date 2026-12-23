@@ -20,6 +20,9 @@ EXPECTED_SCRIPTS = {
     "exp3cEosStop.py",
     "exp4Nemotron4b.py",
     "exp4bOnTheGoStream.py",
+    "expNpuZeroGpu.py",
+    "expNpuZeroGpuLlm.py",
+    "expNpuStage1To3.py",
 }
 
 EXPECTED_RESULTS = {
@@ -30,6 +33,9 @@ EXPECTED_RESULTS = {
     "stage3c_qwen25_1.5b_eos.json": ("modelId", "eosId", "metrics", "liveGenerationCheck"),
     "stage4_nemotron3_nano_4b.json": ("meta", "stage1", "stage3c", "liveGenerationCheck"),
     "stage4b_nemotron_onthego.json": ("modelId", "mode", "metrics"),
+    "npu_zerogpu_minilm_agnews.json": ("pipeline", "npuName", "timings", "metrics"),
+    "npu_zerogpu_llm_agnews.json": ("status", "ranOnNpu", "dgpuAllocBytesAfter", "timings", "stage1ChannelZscore"),
+    "npu_stage1to3_qwen15b.json": ("status", "ranOnNpu", "dgpuAllocBytesAfter", "stage1", "stage2", "stage3c"),
 }
 
 # Build forbidden substrings without embedding literal tokens that trigger scanners.
@@ -50,12 +56,20 @@ def testAllScriptsPresentAndParse() -> None:
 
 
 def testNoHardcodedMachinePaths() -> None:
-    targets = [*SCRIPTS_DIR.glob("*.py"), *RESULTS_DIR.glob("*.json")]
-    assert len(targets) == len(EXPECTED_SCRIPTS) + len(EXPECTED_RESULTS)
+    docs = [REPO_ROOT / "README.md", REPO_ROOT / "README.ko.md"]
+    targets = [*SCRIPTS_DIR.glob("*.py"), *RESULTS_DIR.glob("*.json"), *docs]
+    assert len(targets) == len(EXPECTED_SCRIPTS) + len(EXPECTED_RESULTS) + len(docs)
     for path in targets:
         text = path.read_text(encoding="utf-8")
         for token in FORBIDDEN:
             assert token not in text, f"Forbidden token {token!r} found in {path.name}"
+
+
+def testReadmeCrossLinks() -> None:
+    en = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    ko = (REPO_ROOT / "README.ko.md").read_text(encoding="utf-8")
+    assert "[한국어](README.ko.md)" in en
+    assert "[English](README.md)" in ko
 
 
 def testAllResultsJsonValid() -> None:
